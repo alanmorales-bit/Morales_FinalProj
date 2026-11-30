@@ -1,0 +1,45 @@
+---
+title: "Final_Proj.qmd"
+format: gfm
+editor: Alan Morales
+---
+
+```{r}
+# Load packages
+library(tidyverse)
+library(lubridate)
+# Import compressed cattle behavior data
+cattle_raw <- read_csv(
+  "data/cattle_behavior.csv.gz",
+  col_types = cols(cattle_name = col_character())
+)
+
+# Inspect the data
+head(cattle_raw)
+
+glimpse(cattle_raw)
+
+dim(cattle_raw)
+
+summary(cattle_raw)
+```
+
+The purpose of this project is to analyze cattle behavior using previously collected data from Halter collars at the Santa Rita Experimental Range. The dataset contains 1,638,771 observations from 102 individual cattle distributed among three herds. The behaviors recorded include resting, grazing, ruminating, and moving. This project will focus on identifying behavioral patterns throughout the day, differences among individual cattle and herds, and changes in behavior throughout the study period. The analysis will also include data cleaning, visualization, and different programming techniques learned throughout the semester.
+
+```{r}
+# Rename columns
+cattle <- cattle_raw |>
+  rename(
+    ranch = `farm/ranch name`,
+    timestamp = utc_timestamp,
+    cow_id = cattle_name,
+    herd = `mob/herd name`,
+    elapsed = elapsed_time_seconds,
+    resting = resting_time_seconds,
+    grazing = grazing_time_seconds,
+    ruminating = ruminating_time_seconds,
+    moving = moving_time_seconds
+  )
+
+head(cattle)
+```
