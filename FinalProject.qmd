@@ -101,4 +101,16 @@ cattle_long <- cattle_clean |>
 head(cattle_long)
 dim(cattle_long)
 names(cattle_long)
+
+# Calculate overall behavioral summaries
+overall_behavior <- cattle_long |>
+  group_by(behavior) |>
+  summarize(
+    total_hours = sum(seconds) / 3600,
+    recorded_hours = sum(elapsed) / 3600,
+    percent_time = sum(seconds) / sum(elapsed) * 100
+  ) |>
+  arrange(desc(percent_time))
+
+overall_behavior
 ```
