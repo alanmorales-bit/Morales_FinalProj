@@ -72,3 +72,33 @@ cleaning_summary <- tibble(
 
 cleaning_summary
 ```
+
+ 
+
+```{r}
+# Create local date and time columns
+cattle_clean <- cattle_clean |>
+  mutate(
+    local_time = with_tz(timestamp, "America/Phoenix"),
+    date = as_date(local_time),
+    hour = hour(local_time)
+  )
+
+# Convert behavior data to long format
+cattle_long <- cattle_clean |>
+  select(
+    cow_id, herd, local_time, date, hour,
+    elapsed, resting, grazing, ruminating, moving
+  ) |>
+  pivot_longer(
+    cols = c(resting, grazing, ruminating, moving),
+    names_to = "behavior",
+    values_to = "seconds"
+  ) |>
+  mutate(minutes = seconds / 60)
+
+# Inspect results
+head(cattle_long)
+dim(cattle_long)
+names(cattle_long)
+```
