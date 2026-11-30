@@ -48,3 +48,6 @@ po/*~
 
 # RStudio Connect folder
 rsconnect/
+cow_behaviour_021926_032626.csv
+cow_behaviour_091525_021826.csv
+data/cattle_behavior.csv.gz
