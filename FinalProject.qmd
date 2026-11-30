@@ -114,3 +114,21 @@ overall_behavior <- cattle_long |>
 
 overall_behavior
 ```
+
+```{r}
+# Plot overall cattle behavior
+overall_plot <- ggplot(
+  overall_behavior,
+  aes(x = behavior, y = percent_time, fill = behavior)
+) +
+  geom_col() +
+  labs(
+    title = "Overall Cattle Behavior",
+    x = "Behavior",
+    y = "Percentage of Recorded Time"
+  ) +
+  theme_bw() +
+  theme(legend.position = "none")
+
+overall_plot
+```
