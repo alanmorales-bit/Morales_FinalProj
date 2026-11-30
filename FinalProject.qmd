@@ -43,3 +43,32 @@ cattle <- cattle_raw |>
 
 head(cattle)
 ```
+
+```{r}
+# Clean cattle behavior data
+cattle_clean <- cattle |>
+  drop_na(cow_id, herd, timestamp, elapsed,
+          resting, grazing, ruminating, moving) |>
+  filter(
+    elapsed > 0,
+    elapsed <= 300,
+    resting >= 0,
+    grazing >= 0,
+    ruminating >= 0,
+    moving >= 0,
+    resting <= elapsed,
+    grazing <= elapsed,
+    ruminating <= elapsed,
+    moving <= elapsed
+  )
+
+# Compare original and cleaned data
+cleaning_summary <- tibble(
+  original_rows = nrow(cattle),
+  remaining_rows = nrow(cattle_clean),
+  removed_rows = nrow(cattle) - nrow(cattle_clean),
+  percent_retained = nrow(cattle_clean) / nrow(cattle) * 100
+)
+
+cleaning_summary
+```
