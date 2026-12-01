@@ -277,3 +277,41 @@ individual_plot <- ggplot(
 
 individual_plot
 ```
+
+```{r}
+# Classify observations as daytime or nighttime
+cattle_long <- cattle_long |>
+  mutate(
+    time_period = if_else(
+      hour >= 6 & hour < 18,
+      "Daytime",
+      "Nighttime"
+    )
+  )
+
+# Calculate behavioral percentages
+day_night_behavior <- cattle_long |>
+  group_by(time_period, behavior) |>
+  summarize(
+    percent_time = sum(seconds) / sum(elapsed) * 100,
+    .groups = "drop"
+  )
+
+day_night_behavior
+
+# Plot daytime and nighttime behavior
+day_night_plot <- ggplot(
+  day_night_behavior,
+  aes(x = behavior, y = percent_time, fill = time_period)
+) +
+  geom_col(position = "dodge") +
+  labs(
+    title = "Daytime and Nighttime Cattle Behavior",
+    x = "Behavior",
+    y = "Percentage of Recorded Time",
+    fill = "Time Period"
+  ) +
+  theme_bw()
+
+day_night_plot
+```
