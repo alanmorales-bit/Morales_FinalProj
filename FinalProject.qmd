@@ -562,3 +562,104 @@ cutoff_plot <- ggplot(
 
 cutoff_plot
 ```
+
+```{r}
+# Create the recording interval histogram
+interval_plot <- cattle |>
+  filter(elapsed > 0, elapsed <= 300) |>
+  ggplot(aes(x = elapsed)) +
+  geom_histogram(binwidth = 1) +
+  labs(
+    title = "Distribution of Recording Intervals",
+    x = "Recording Interval (Seconds)",
+    y = "Number of Observations"
+  ) +
+  theme_bw()
+
+interval_plot
+
+# Create a directory for graphs
+dir.create("figures", showWarnings = FALSE)
+
+# Create a vector of graph names
+graph_names <- c(
+  "interval_plot",
+  "overall_plot",
+  "herd_plot",
+  "daily_plot",
+  "grazing_plot",
+  "hourly_plot",
+  "individual_plot",
+  "day_night_plot",
+  "top_grazing_plot",
+  "cutoff_plot"
+)
+
+# Save graphs using a for loop
+for (i in seq_along(graph_names)) {
+  
+  graph_name <- graph_names[i]
+  
+  if (exists(graph_name)) {
+    
+    ggsave(
+      filename = paste0("figures/", graph_name, ".png"),
+      plot = get(graph_name),
+      width = 10,
+      height = 7,
+      dpi = 300
+    )
+    
+  } else {
+    
+    print(paste("Missing graph:", graph_name))
+    
+  }
+}
+
+# Display saved graphs
+list.files("figures")
+
+# Count saved graphs
+length(list.files("figures", pattern = "\\.png$"))
+```
+
+```{r}
+# Create a directory for summary tables
+dir.create("outputs", showWarnings = FALSE)
+
+# Create a vector of summary table names
+table_names <- c(
+  "cleaning_summary",
+  "overall_behavior",
+  "herd_behavior",
+  "daily_behavior",
+  "daily_grazing",
+  "hourly_behavior",
+  "final_animal_summary",
+  "day_night_behavior",
+  "cutoff_results"
+)
+
+# Export summary tables using a for loop
+for (i in seq_along(table_names)) {
+  
+  table_name <- table_names[i]
+  
+  if (exists(table_name)) {
+    
+    write_csv(
+      get(table_name),
+      paste0("outputs/", table_name, ".csv")
+    )
+    
+  } else {
+    
+    print(paste("Missing table:", table_name))
+    
+  }
+}
+
+# Display exported tables
+list.files("outputs")
+```
