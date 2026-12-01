@@ -315,3 +315,38 @@ day_night_plot <- ggplot(
 
 day_night_plot
 ```
+
+ 
+
+```{r}
+# Create a function to calculate behavioral percentages
+behavior_percentage <- function(seconds, elapsed) {
+  
+  if (sum(elapsed) > 0) {
+    
+    percentage <- sum(seconds) / sum(elapsed) * 100
+    
+  } else {
+    
+    percentage <- NA_real_
+    
+  }
+  
+  return(percentage)
+}
+
+# Test the function
+behavior_percentage(c(30, 60), c(100, 100))
+
+behavior_percentage(c(0, 0), c(0, 0))
+
+# Apply the function to the cleaned data
+function_summary <- cattle_long |>
+  group_by(behavior) |>
+  summarize(
+    percent_time = behavior_percentage(seconds, elapsed),
+    .groups = "drop"
+  )
+
+function_summary
+```
