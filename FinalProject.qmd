@@ -386,3 +386,37 @@ for (i in seq_along(herds)) {
   print(herd_hourly_plot)
 }
 ```
+
+```{r}
+# Calculate behavioral percentages for each animal
+individual_behavior <- cattle_long |>
+  group_by(cow_id, behavior) |>
+  summarize(
+    percent_time = sum(seconds) / sum(elapsed) * 100,
+    recorded_hours = sum(elapsed) / 3600,
+    .groups = "drop"
+  )
+
+# Summarize recording information for each animal
+animal_information <- cattle_clean |>
+  group_by(cow_id) |>
+  summarize(
+    observations = n(),
+    days_recorded = n_distinct(date),
+    total_recorded_hours = sum(elapsed) / 3600,
+    .groups = "drop"
+  )
+
+# Select individual grazing percentages
+animal_grazing <- individual_behavior |>
+  filter(behavior == "grazing") |>
+  select(cow_id, percent_time) |>
+  rename(percent_grazing = percent_time)
+
+# Join both data frames
+animal_summary <- animal_information |>
+  inner_join(animal_grazing, by = "cow_id") |>
+  arrange(desc(percent_grazing))
+
+head(animal_summary, 10)
+```
