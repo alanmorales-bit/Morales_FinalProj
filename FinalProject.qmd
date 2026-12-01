@@ -490,3 +490,75 @@ top_grazing_plot <- ggplot(
 
 top_grazing_plot
 ```
+
+```{r}
+# Create a function to calculate behavioral percentages
+behavior_percentage <- function(seconds, elapsed) {
+  if (sum(elapsed) > 0) {
+    percentage <- sum(seconds) / sum(elapsed) * 100
+  } else {
+    percentage <- NA_real_
+  }
+  
+  return(percentage)
+}
+
+# Remove invalid observations
+cutoff_data <- cattle |>
+  drop_na(cow_id, herd, timestamp, elapsed,
+          resting, grazing, ruminating, moving) |>
+  filter(
+    elapsed > 0,
+    resting >= 0,
+    grazing >= 0,
+    ruminating >= 0,
+    moving >= 0,
+    resting <= elapsed,
+    grazing <= elapsed,
+    ruminating <= elapsed,
+    moving <= elapsed
+  )
+
+# Create different recording interval cutoffs
+cutoffs <- c(240, 300, 600)
+
+# Create a data frame to store results
+cutoff_results <- data.frame(
+  cutoff_seconds = cutoffs,
+  observations = numeric(length(cutoffs)),
+  percent_grazing = numeric(length(cutoffs))
+)
+
+# Calculate grazing percentages for each cutoff
+for (i in seq_along(cutoffs)) {
+  
+  selected_data <- cutoff_data |>
+    filter(elapsed <= cutoffs[i])
+  
+  cutoff_results$observations[i] <- nrow(selected_data)
+  
+  cutoff_results$percent_grazing[i] <-
+    behavior_percentage(
+      selected_data$grazing,
+      selected_data$elapsed
+    )
+}
+
+cutoff_results
+
+# Plot the results
+cutoff_plot <- ggplot(
+  cutoff_results,
+  aes(x = cutoff_seconds, y = percent_grazing)
+) +
+  geom_point(size = 3) +
+  geom_line() +
+  labs(
+    title = "Effect of Recording Interval Cutoff",
+    x = "Maximum Recording Interval (Seconds)",
+    y = "Percentage of Time Grazing"
+  ) +
+  theme_bw()
+
+cutoff_plot
+```
