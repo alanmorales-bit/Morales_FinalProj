@@ -458,3 +458,35 @@ names(final_animal_summary)
 
 dim(final_animal_summary)
 ```
+
+```{r}
+# Identify highest grazing percentages
+highest_grazing <- final_animal_summary |>
+  arrange(desc(grazing)) |>
+  head(10)
+
+highest_grazing
+
+# Identify lowest grazing percentages
+lowest_grazing <- final_animal_summary |>
+  arrange(grazing) |>
+  head(10)
+
+lowest_grazing
+
+# Plot cattle with highest grazing percentages
+top_grazing_plot <- ggplot(
+  highest_grazing,
+  aes(x = reorder(cow_id, grazing), y = grazing)
+) +
+  geom_col(fill = "darkgreen") +
+  coord_flip() +
+  labs(
+    title = "Ten Cattle with the Highest Grazing Percentages",
+    x = "Animal ID",
+    y = "Percentage of Time Grazing"
+  ) +
+  theme_bw()
+
+top_grazing_plot
+```
