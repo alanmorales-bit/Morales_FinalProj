@@ -248,3 +248,32 @@ hourly_plot <- ggplot(
 
 hourly_plot
 ```
+
+```{r}
+# Calculate behavioral percentages for each animal
+individual_behavior <- cattle_long |>
+  group_by(cow_id, behavior) |>
+  summarize(
+    percent_time = sum(seconds) / sum(elapsed) * 100,
+    recorded_hours = sum(elapsed) / 3600,
+    .groups = "drop"
+  )
+
+head(individual_behavior)
+
+# Plot individual variation
+individual_plot <- ggplot(
+  individual_behavior,
+  aes(x = behavior, y = percent_time, fill = behavior)
+) +
+  geom_boxplot() +
+  labs(
+    title = "Behavioral Variation Among Individual Cattle",
+    x = "Behavior",
+    y = "Percentage of Recorded Time"
+  ) +
+  theme_bw() +
+  theme(legend.position = "none")
+
+individual_plot
+```
