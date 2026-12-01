@@ -219,3 +219,32 @@ grazing_plot <- ggplot(
 
 grazing_plot
 ```
+
+```{r}
+# Calculate behavioral percentages by hour
+hourly_behavior <- cattle_long |>
+  group_by(hour, behavior) |>
+  summarize(
+    percent_time = sum(seconds) / sum(elapsed) * 100,
+    .groups = "drop"
+  )
+
+head(hourly_behavior)
+
+# Plot hourly behavioral patterns
+hourly_plot <- ggplot(
+  hourly_behavior,
+  aes(x = hour, y = percent_time, color = behavior)
+) +
+  geom_line(linewidth = 1) +
+  scale_x_continuous(breaks = seq(0, 23, by = 3)) +
+  labs(
+    title = "Cattle Behavior Throughout the Day",
+    x = "Hour of Day (Arizona Time)",
+    y = "Percentage of Recorded Time",
+    color = "Behavior"
+  ) +
+  theme_bw()
+
+hourly_plot
+```
