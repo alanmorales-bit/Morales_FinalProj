@@ -132,3 +132,31 @@ overall_plot <- ggplot(
 
 overall_plot
 ```
+
+```{r}
+# Calculate behavioral percentages by herd
+herd_behavior <- cattle_long |>
+  group_by(herd, behavior) |>
+  summarize(
+    percent_time = sum(seconds) / sum(elapsed) * 100,
+    .groups = "drop"
+  )
+
+herd_behavior
+
+# Plot behavior by herd
+herd_plot <- ggplot(
+  herd_behavior,
+  aes(x = herd, y = percent_time, fill = behavior)
+) +
+  geom_col(position = "dodge") +
+  labs(
+    title = "Cattle Behavior by Herd",
+    x = "Herd",
+    y = "Percentage of Recorded Time",
+    fill = "Behavior"
+  ) +
+  theme_bw()
+
+herd_plot
+```
