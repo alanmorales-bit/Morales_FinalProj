@@ -663,3 +663,98 @@ for (i in seq_along(table_names)) {
 # Display exported tables
 list.files("outputs")
 ```
+
+```{r}
+# Calculate overall behavioral percentages
+results_overall <- cattle_long |>
+  group_by(behavior) |>
+  summarize(
+    percent_time = sum(seconds) / sum(elapsed) * 100,
+    .groups = "drop"
+  )
+
+results_overall
+
+# Calculate hourly grazing percentages
+hourly_grazing <- cattle_long |>
+  filter(behavior == "grazing") |>
+  group_by(hour) |>
+  summarize(
+    percent_time = sum(seconds) / sum(elapsed) * 100,
+    .groups = "drop"
+  )
+
+# Calculate grazing percentages by herd
+herd_grazing <- cattle_long |>
+  filter(behavior == "grazing") |>
+  group_by(herd) |>
+  summarize(
+    percent_time = sum(seconds) / sum(elapsed) * 100,
+    .groups = "drop"
+  )
+
+# Identify behavior with the highest percentage
+highest_behavior <- results_overall |>
+  arrange(desc(percent_time)) |>
+  head(1)
+
+# Identify hour with the highest grazing percentage
+peak_grazing <- hourly_grazing |>
+  arrange(desc(percent_time)) |>
+  head(1)
+
+# Identify herd with the highest grazing percentage
+highest_herd <- herd_grazing |>
+  arrange(desc(percent_time)) |>
+  head(1)
+
+# Calculate percentage of retained observations
+percent_retained <- nrow(cattle_clean) / nrow(cattle) * 100
+
+# Display the main results
+cat(
+  "The behavior with the highest recorded percentage was",
+  highest_behavior$behavior,
+  "at",
+  round(highest_behavior$percent_time, 2),
+  "percent.\n"
+)
+
+cat(
+  "The highest hourly grazing percentage occurred at",
+  peak_grazing$hour,
+  "hours Arizona time.\n"
+)
+
+cat(
+  "The herd with the highest grazing percentage was",
+  highest_herd$herd,
+  "at",
+  round(highest_herd$percent_time, 2),
+  "percent.\n"
+)
+
+cat(
+  "The percentage of observations retained after cleaning was",
+  round(percent_retained, 2),
+  "percent.\n"
+)
+
+cat(
+  "The number of observations included was",
+  nrow(cattle_clean),
+  "\n"
+)
+
+cat(
+  "The number of cattle included was",
+  n_distinct(cattle_clean$cow_id),
+  "\n"
+)
+
+cat(
+  "The number of herds included was",
+  n_distinct(cattle_clean$herd),
+  "\n"
+)
+```
