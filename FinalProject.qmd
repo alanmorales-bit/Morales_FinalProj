@@ -160,3 +160,33 @@ herd_plot <- ggplot(
 
 herd_plot
 ```
+
+```{r}
+# Calculate daily behavioral percentages
+daily_behavior <- cattle_long |>
+  group_by(date, behavior) |>
+  summarize(
+    percent_time = sum(seconds) / sum(elapsed) * 100,
+    number_of_cattle = n_distinct(cow_id),
+    .groups = "drop"
+  )
+
+head(daily_behavior)
+
+# Plot daily behavioral patterns
+daily_plot <- ggplot(
+  daily_behavior,
+  aes(x = date, y = percent_time, color = behavior)
+) +
+  geom_line() +
+  facet_wrap(~ behavior) +
+  labs(
+    title = "Daily Changes in Cattle Behavior",
+    x = "Date",
+    y = "Percentage of Recorded Time"
+  ) +
+  theme_bw() +
+  theme(legend.position = "none")
+
+daily_plot
+```
