@@ -350,3 +350,39 @@ function_summary <- cattle_long |>
 
 function_summary
 ```
+
+```{r}
+# Create a vector of herd names
+herds <- unique(cattle_long$herd)
+
+herds
+
+# Create an hourly behavior graph for each herd
+for (i in seq_along(herds)) {
+  
+  current_herd <- herds[i]
+  
+  herd_data <- cattle_long |>
+    filter(herd == current_herd) |>
+    group_by(hour, behavior) |>
+    summarize(
+      percent_time = behavior_percentage(seconds, elapsed),
+      .groups = "drop"
+    )
+  
+  herd_hourly_plot <- ggplot(
+    herd_data,
+    aes(x = hour, y = percent_time, color = behavior)
+  ) +
+    geom_line() +
+    labs(
+      title = paste("Hourly Cattle Behavior:", current_herd),
+      x = "Hour of Day",
+      y = "Percentage of Recorded Time",
+      color = "Behavior"
+    ) +
+    theme_bw()
+  
+  print(herd_hourly_plot)
+}
+```
