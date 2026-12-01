@@ -190,3 +190,32 @@ daily_plot <- ggplot(
 
 daily_plot
 ```
+
+```{r}
+# Calculate daily grazing percentages
+daily_grazing <- cattle_long |>
+  filter(behavior == "grazing") |>
+  group_by(date, herd) |>
+  summarize(
+    percent_grazing = sum(seconds) / sum(elapsed) * 100,
+    .groups = "drop"
+  )
+
+head(daily_grazing)
+
+# Plot daily grazing by herd
+grazing_plot <- ggplot(
+  daily_grazing,
+  aes(x = date, y = percent_grazing, color = herd)
+) +
+  geom_line() +
+  labs(
+    title = "Daily Grazing Patterns by Herd",
+    x = "Date",
+    y = "Percentage of Time Grazing",
+    color = "Herd"
+  ) +
+  theme_bw()
+
+grazing_plot
+```
