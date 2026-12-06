@@ -26,6 +26,9 @@ summary(cattle_raw)
 
 The purpose of this project is to analyze cattle behavior using previously collected data from Halter collars at the Santa Rita Experimental Range. The dataset contains 1,638,771 observations from 102 individual cattle distributed among three herds. The behaviors recorded include resting, grazing, ruminating, and moving. This project will focus on identifying behavioral patterns throughout the day, differences among individual cattle and herds, and changes in behavior throughout the study period. The analysis will also include data cleaning, visualization, and different programming techniques learned throughout the semester.
 
+### Review
+## This agove paragraph is a a great paragraph to go into the ReadMe Section, if you want to make sure something is in there
+
 ```{r}
 # Rename columns
 cattle <- cattle_raw |>
@@ -42,6 +45,9 @@ cattle <- cattle_raw |>
   )
 
 head(cattle)
+
+### Review
+## I really like that you renamed the columns to be shorter and more concise, it makes it a lot easier to look at the data frame quickly. However I think it could be good to still include units in each of the column names, to make sure that it is clear what is being shown in the data frame itself
 ```
 
 ```{r}
@@ -102,6 +108,9 @@ head(cattle_long)
 dim(cattle_long)
 names(cattle_long)
 
+### Review
+## I do not know very much about the data you are working with and what the entire purpose is, but to me it seems a little bit repetitive and confusing to have both the seconds and minutes columns. I understand that 1.11 seconds is 0.01 minutes, but it seems like the minutes column in general is less needed. But you know your data better than me so this might be the way that it is supposed to be.
+
 # Calculate overall behavioral summaries
 overall_behavior <- cattle_long |>
   group_by(behavior) |>
@@ -113,6 +122,9 @@ overall_behavior <- cattle_long |>
   arrange(desc(percent_time))
 
 overall_behavior
+
+### Review
+## I really like this table, it shows very well the split up of hours that were spent in each behavior, I also think it would be interesting to include the different herds, in the same structure of table, just to see if there are any differences
 ```
 
 ```{r}
@@ -159,6 +171,9 @@ herd_plot <- ggplot(
   theme_bw()
 
 herd_plot
+
+### Review
+## I like this graphic a lot, but I think it could be a good opportunity to use something other than a bar graph, perhaps a pie chart, to show the parts of a whole for each herd, if that makes sense. But this works great too, to compare across groups.
 ```
 
 ```{r}
@@ -218,6 +233,9 @@ grazing_plot <- ggplot(
   theme_bw()
 
 grazing_plot
+
+### Review
+## For reproducibility's sake, it may be worth it to put a little bit of an explanation of this graph, and maybe others as well, but especially this one, because it may not make sense for some of the lines to abruptly begin and end
 ```
 
 ```{r}
@@ -334,6 +352,9 @@ behavior_percentage <- function(seconds, elapsed) {
   
   return(percentage)
 }
+
+### Review
+## Including an explanation of how a function works is always good to make sure that somebody else using your code can understand exactly what a function is doing and the best way to use it. Even if it is just a short explanation
 
 # Test the function
 behavior_percentage(c(30, 60), c(100, 100))
@@ -489,6 +510,11 @@ top_grazing_plot <- ggplot(
   theme_bw()
 
 top_grazing_plot
+
+### Review
+## I am honestly not sure how to change this, but I am sure there is a way some how. But I think it would be helpful to change the x-scale on this graph so that there is not so much redundancy in looking at the graph. Changing it to start at 30% might make it better to look at and easier to see differences in the top 10 cows, rather than a lot of them looking pretty close. 
+
+## Also including a graph for the lowest grazing individuals would be nice too, especially because the beginning work was already done for it just above. 
 ```
 
 ```{r}
@@ -577,6 +603,9 @@ interval_plot <- cattle |>
   theme_bw()
 
 interval_plot
+
+### Review
+## The above graph's x-axis was off for me as well, with a lot of white space off to the right of the graph, and all of the data in the first 20 seconds (180 - 200 seconds), it will be easier to see trends if the x-axis is adjusted
 
 # Create a directory for graphs
 dir.create("figures", showWarnings = FALSE)
