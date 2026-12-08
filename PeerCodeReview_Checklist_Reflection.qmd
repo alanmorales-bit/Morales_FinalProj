@@ -29,53 +29,53 @@ Since you are reviewing a "Work in Progress" project, not all boxed might be che
 
 ### 1. Repository Setup
 
-- [ ] I accessed and cloned the repository.
-- [ ] A README is present.
-  - [ ] README explains project purpose.
+- [x] I accessed and cloned the repository.
+- [x] A README is present.
+  - [x] README explains project purpose.
   - [ ] README includes reproduction instructions.
 
 ### 2. Code Clarity & Readability
 
-- [ ] Object names are descriptive.
-- [ ] Code is logically structured.
-- [ ] Helpful comments are included.
-- [ ] Code is generally readable.
+- [x] Object names are descriptive.
+- [x] Code is logically structured.
+- [x] Helpful comments are included.
+- [x] Code is generally readable.
 
-**Notes / Comments**:
+**Notes / Comments**: The code is well organized and uses descriptive object names that make it easy to understand each step. I like how well explained the purpose of the code and identified the different weeks of the course that were applied to the project.
 
 ### 3. Functionality
 
 - [ ] Code runs without errors.
 - [ ] Outputs match expectations or are explained.
-- [ ] All file paths are relative.
+- [x] All file paths are relative.
 
-**Notes / Comments**:
+**Notes / Comments**: The code uses appropriate functions to organize, clean, and join the datasets. However, there is a small formatting error in one of the dates, and the final graph may need some adjustments to properly display the relationship between fresh blooms and bat activity.
 
 ### 4. Code Organization
 
-- [ ] Files and folders are logically structured.
-- [ ] Workflow is understandable and modular.
-- [ ] Reproducibility is supported.
+- [x] Files and folders are logically structured.
+- [x] Workflow is understandable and modular.
+- [x] Reproducibility is supported.
 
-**Notes / Comments**:
+**Notes / Comments**: The repository is organized into separate code and data folders and includes an R Project file. The workflow is easy to follow because both datasets are cleaned separately before being joined. The repository also shows consistent progress through eight commits.
 
 ### 5. Documentation
 
 - [ ] README is complete and clear.
-- [ ] Quarto files or R scripts include informative text and/or comments.
-- [ ] Data or package requirements are documented.
+- [x] Quarto files or R scripts include informative text and/or comments.
+- [x] Data or package requirements are documented.
 
-**Notes / Comments**:
+**Notes / Comments**: The README provides a clear description of the research and explains the purpose of collecting acoustic and phenology data. The Quarto document also explains the different steps of the analysis and includes the required packages. However, adding instructions to reproduce the analysis would improve the README.
 
 ### 6. Suggestions for Improvement
 
 List **three** actionable suggestions:
 
-1.  
+1.  Correct the date `"2023-06-21-2023"` to `"2023-06-21"` in the `case_when()` function to avoid potential date formatting issues.
 
-2.  
+2.  Convert the `perc_fresh` column to numeric after checking its values and consider using `geom_point()` instead of `geom_bar()` to better visualize the relationship between fresh blooms and bat activity.
 
-3.  
+3.  Add reproduction instructions to the README, including the required packages, data files, and steps needed to run the Quarto document.
 
 ## Reflection
 
@@ -86,7 +86,7 @@ Write 7-10 sentences summarizing your review experience:
 - What did you learn for your own projects?
 - How did you approach constructive feedback?
 
-**Reflection**:
+**Reflection**: I enjoyed reviewing this project because it allowed me to see how another student applied the concepts we learned throughout the semester to their own research. I thought the author did a good job organizing the repository and explaining the purpose of each section of the code. I also liked how the author identified the different weeks of the course that were applied throughout the project. One of the challenges was understanding a dataset and research topic that I was not familiar with. Reviewing this project helped me recognize the importance of writing code that other people can easily understand. I also learned the importance of checking data types and date formats before joining datasets. These are practices that I can apply to my own research when analyzing cattle behavior data. When providing feedback, I tried to recognize what the author did well while providing suggestions that could improve the project. Overall, this assignment helped me better understand the importance of organization, documentation, and reproducibility in research.
 
 ## Submission
 
