@@ -17,9 +17,9 @@ In this Quarto file, you will find (a) the checklist to complete for the peer co
 
 Whose repo did you review? Include the link to the repo here.
 
-*Name*:
+*Name*: Madilyne Von Rotz
 
-*Link to Repo*:
+*Link to Repo*: <https://github.com/RNR-DataWrangling-Fall2026/VonRotz_Final_Project.git>
 
 ## Checklist
 
