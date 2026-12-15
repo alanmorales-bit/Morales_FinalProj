@@ -758,3 +758,13 @@ cat(
   "\n"
 )
 ```
+
+```{r}
+#DISCUSSION The results of this project provide a better understanding of cattle behavior and grazing patterns at the Santa Rita Experimental Range. Using data collected from Halter collars, I was able to compare behavioral patterns among individual cattle, herds, and different times of the day. These comparisons can help identify differences in grazing activity and provide useful information for future research involving virtual fencing and rangeland management. This project also demonstrates how large behavioral datasets can be organized and analyzed using R.
+#LIMITATIONS One limitation of this project is that the data were collected during a relatively short period, which may not represent cattle behavior throughout the entire year. Additionally, the behavioral classifications were obtained from Halter collars rather than direct observations of the animals. Environmental factors such as temperature, forage availability, and pasture conditions were not directly included in this analysis. Future research could incorporate these variables to better understand what influences cattle behavior.
+#CONCLUSION This project allowed me to apply the skills learned throughout the Data Wrangling course to a dataset related to my graduate research. I was able to clean, organize, summarize, and visualize cattle behavior data using a reproducible workflow. The analysis provides preliminary information about grazing patterns and behavioral differences among cattle and herds. Moving forward, I plan to apply these methods to my own research involving cattle behavior, virtual fencing, and rangeland management.
+```
+
+```{r}
+sessionInfo()
+```
